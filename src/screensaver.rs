@@ -293,8 +293,8 @@ fn render_clock_content(dc: HDC, width: u32, height: u32) {
         // Fill with background color
         let bg = config.background_color;
         let pixel = [bg[2], bg[1], bg[0], 255u8]; // BGRA
-        for chunk in buffer[..buffer_size].chunks_exact_mut(4) {
-            chunk.copy_from_slice(&pixel);
+        for chunk in buffer[..buffer_size].as_chunks_mut::<4>().0 {
+            *chunk = pixel;
         }
 
         // Calculate total content height for vertical centering

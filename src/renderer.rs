@@ -125,8 +125,8 @@ impl Renderer {
         // Fill with background color but alpha = 0 (transparent for blitting)
         let bg = self.config.background_color;
         let pixel = [bg[2], bg[1], bg[0], 0u8]; // BGRA, A=0 transparent
-        for chunk in pixels.chunks_exact_mut(4) {
-            chunk.copy_from_slice(&pixel);
+        for chunk in pixels.as_chunks_mut::<4>().0 {
+            *chunk = pixel;
         }
 
         // Render text using cosmic-text's draw callback
