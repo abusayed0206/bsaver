@@ -37,7 +37,13 @@ A beautiful Bangla digital clock screensaver for Windows featuring the tradition
 
 ### Option 1: Microsoft Store (Recommended)
 
-Install from the [**Microsoft Store**](https://apps.microsoft.com/detail/9P9FB1WN7PCV) — automatic updates, no admin required.
+Install from the [**Microsoft Store**](https://apps.microsoft.com/detail/9P9FB1WN7PCV) — automatic updates. Setting the screensaver asks for administrator approval once.
+
+Or with winget:
+
+```powershell
+winget install 9P9FB1WN7PCV --source msstore
+```
 
 ### Option 2: Direct Download
 
